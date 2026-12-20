@@ -1,5 +1,5 @@
 /* OpenHiggsfield AI — scoped design system.
-   Identity: near-black studio, one lime accent reserved for selection,
+   Identity: near-black studio, one sand accent reserved for selection,
    primary action and liveness. Structure = hairline borders; elevation =
    offset shadows. One face throughout: Inter, with tabular numerals where the
    type carries measurement. */
@@ -20,12 +20,12 @@
      --tx-off is the dimmer value reserved for disabled controls. */
   --tx4: #7d8486;
   --tx-off: #5c6365;
-  --accent: #d1fe17;
-  --accent-strong: #ddfe51;
-  --accent-ink: #141a02;
-  --accent-08: rgba(209, 254, 23, 0.08);
-  --accent-14: rgba(209, 254, 23, 0.14);
-  --accent-32: rgba(209, 254, 23, 0.32);
+  --accent: #d6c4a3;
+  --accent-strong: #e6d8be;
+  --accent-ink: #1c160c;
+  --accent-08: rgba(214, 196, 163, 0.08);
+  --accent-14: rgba(214, 196, 163, 0.14);
+  --accent-32: rgba(214, 196, 163, 0.32);
   /* Smoked plate for chrome that sits on a returned picture. 0.7 holds the
      4.5:1 ink floor even against a blown-out white frame; lighter did not. */
   --plate: rgba(6, 9, 8, 0.7);
@@ -83,7 +83,7 @@
 }
 
 .ohf ::selection {
-  background: rgba(209, 254, 23, 0.28);
+  background: rgba(214, 196, 163, 0.3);
   color: #fbfef1;
 }
 
@@ -1923,7 +1923,7 @@
   justify-content: center;
   gap: 8px;
   position: relative;
-  background: linear-gradient(180deg, #d9fe3e, var(--accent));
+  background: linear-gradient(180deg, var(--accent-strong), var(--accent));
   color: var(--accent-ink);
   box-shadow:
     0 2px 8px rgba(0, 0, 0, 0.4),
@@ -3446,7 +3446,7 @@ a.ohf-btn-solid {
   border-radius: 10px;
   font-size: 13px;
   font-weight: 620;
-  background: linear-gradient(180deg, #d9fe3e, var(--accent));
+  background: linear-gradient(180deg, var(--accent-strong), var(--accent));
   color: var(--accent-ink);
   box-shadow:
     0 2px 8px rgba(0, 0, 0, 0.4),
@@ -3731,6 +3731,62 @@ a.ohf-btn-solid {
      motion, goes on reporting that the run is alive. */
   .ohf-skeleton::before,
   .ohf-generate-sheen {
+    display: none;
+  }
+}
+
+/* Years Deep: wordmark in the top bar and the template chips in the composer. */
+.ohf-brand {
+  gap: 8px;
+  padding: 0 14px;
+}
+.ohf-wordmark {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--tx);
+  white-space: nowrap;
+}
+.ohf-wordmark-sub {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ohf-templates {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 12px 0;
+}
+.ohf-template {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--tx2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.ohf-template:hover {
+  background: var(--s3);
+  color: var(--tx);
+}
+.ohf-template:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ohf-template[data-active="true"] {
+  background: var(--accent-14);
+  border-color: var(--accent-32);
+  color: var(--accent-strong);
+}
+@media (max-width: 640px) {
+  .ohf-brand {
     display: none;
   }
 }

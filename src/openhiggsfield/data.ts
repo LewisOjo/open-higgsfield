@@ -23,8 +23,8 @@ export const VIEW_LABELS: Record<GalleryView, string> = {
 };
 
 export const PROMPT_PLACEHOLDERS: Record<Surface, string> = {
-  image: "Describe the image — subject, style, light, lens…",
-  video: "Describe the shot — subject, camera move, light, pacing…",
+  image: "Describe the shot — or pick a Years Deep template above…",
+  video: "Describe the shot — or pick a Years Deep template above…",
 };
 
 /* The pool the empty state draws from. Each line is a whole prompt — subject,
@@ -32,32 +32,20 @@ export const PROMPT_PLACEHOLDERS: Record<Surface, string> = {
    Generate on rather than a fragment to finish. */
 export const SAMPLES: Record<Surface, string[]> = {
   image: [
-    "Portrait of a beekeeper in a sunlit orchard, medium format film, shallow depth of field",
-    "Isometric cutaway of a tiny recording studio, warm tungsten light, matte clay render",
-    "Editorial still life: brutalist concrete vases with wild poppies, hard noon shadows",
-    "Rain-slick alley at midnight, sodium lamps, reflections in every puddle, 35mm",
-    "Studio portrait of an elderly luthier holding a half-built violin, single softbox, black backdrop",
-    "Aerial top-down of salt evaporation ponds, pink and ochre geometry, midday clarity",
-    "Cutaway illustration of a mechanical watch movement, blueprint lines on warm paper",
-    "Overgrown modernist house reclaimed by ferns, overcast light, large format detail",
-    "Matte ceramic espresso cup on wet slate, rim light, steam caught mid-curl",
-    "1970s ski lodge interior, wood paneling and orange wool, low winter sun through glass",
-    "Hands kneading dough on floured marble, window light, muted palette, close crop",
-    "Desert observatory at blue hour, long exposure, star trails over a white dome",
+    "Model in an oversized black hoodie on a rainy London rooftop at dusk, premium streetwear editorial, 35mm film grain",
+    "Two friends in matching sand tracksuits under a railway arch, hard flash, late night, candid streetwear shot",
+    "Top-down flat lay of a charcoal hoodie, cap and chain on raw concrete, soft overhead light, minimal styling",
+    "Close-up of heavyweight cotton texture and a tonal embroidered logo, raking side light, black backdrop",
+    "Model in a black jacket in an empty brutalist car park, overcast light, wide lens, muted palette",
+    "Minimal black drop poster, bold condensed type reading YEARS DEEP, film grain, monochrome with a sand accent",
   ],
   video: [
-    "Slow aerial dolly over fog-covered pine forest at dawn, volumetric light through the canopy",
-    "Macro shot of ink blooming in water, backlit, ultra slow motion, black backdrop",
-    "Handheld tracking shot through a neon market at night, rain on lenses, shallow focus",
-    "Locked-off shot of a diner at 3am, one customer, rain outside, sign flickering",
-    "Slow push-in on a sculptor's hands shaping wet clay, north-facing window light",
-    "Drone orbit around a lighthouse in heavy swell, grey sea, spray hitting the lens",
-    "Timelapse of cloud shadows sweeping a canyon rim, golden hour into dusk",
-    "Steadicam walk through an empty greenhouse, dust in shafts of light, slow reveal",
-    "Whip pan from a spinning record to a dancer mid-turn, tungsten glow, heavy motion blur",
-    "Underwater shot of a swimmer breaking the surface, bubbles, sunlight refracting",
-    "Static wide of a train crossing a viaduct at dusk, lit windows, long lens compression",
-    "Slow tilt down a glass tower facade to a busy crosswalk, overcast city light",
+    "Slow push-in as a model in a black hoodie turns to camera and pulls up the hood, wind in the fabric, 9:16",
+    "Handheld tracking shot of a model walking through a neon-lit London street at night in a sand tracksuit",
+    "Slow orbit around a hoodie on a mannequin in a dark studio, single spotlight, dust in the beam",
+    "Model steps out of shadow into a hard spotlight, camera tilts up from trainers to face, moody and slow",
+    "Locked-off shot of a crew in matching tracksuits on a council-estate stairwell, light flickering, 9:16",
+    "Fabric close-up rippling in slow motion, heavyweight cotton, black backdrop, rim light",
   ],
 };
 

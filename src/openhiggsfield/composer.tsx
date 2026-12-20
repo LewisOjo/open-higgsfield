@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 
-import { parseSettings } from "@/generation/catalog";
+import { getModel, parseSettings } from "@/generation/catalog";
 import type { ModelEntry, Surface } from "@/generation/catalog";
 import { MAX_BATCH, useActive } from "@/generation/stores/active";
 import { useImagePrompt, useVideoPrompt } from "@/generation/stores/prompt";
@@ -11,6 +11,7 @@ import { useSettings } from "@/generation/stores/settings";
 
 import { swatchFor } from "./artwork";
 import { AssetPicker } from "./asset-picker";
+import { BRAND_TEMPLATES } from "./brand-templates";
 import { PROMPT_PLACEHOLDERS, countSetting } from "./data";
 import type { RunRecord } from "./history";
 import { ArrowUpIcon, CaretDownIcon, CloseIcon, MinusIcon, PlusIcon, WarningIcon } from "./icons";
@@ -277,6 +278,29 @@ export function Composer({
         <div className="ohf-swap">
           <div className="ohf-composer">
             <MediaStrip model={model} />
+
+            {/* Years Deep templates: each switches to its model and loads a
+                prompt with [brackets] to fill in. */}
+            <div className="ohf-templates" role="group" aria-label="Years Deep templates">
+              {BRAND_TEMPLATES.map((template) => (
+                <button
+                  key={template.id}
+                  type="button"
+                  className="ohf-template ohf-tip ohf-tip--start"
+                  data-tip={template.attach}
+                  data-active={model.id === template.model && prompt.text === template.prompt}
+                  onClick={() => {
+                    const target = getModel(template.model);
+                    setModel(target.id);
+                    (target.surface === "image" ? imagePrompt : videoPrompt).setText(template.prompt);
+                    setOverlay(null);
+                    requestAnimationFrame(() => promptRef.current?.focus());
+                  }}
+                >
+                  {template.label}
+                </button>
+              ))}
+            </div>
 
             {/* The attachment sits beside the words it belongs to, on the same
                 left rail the control row starts from. */}
